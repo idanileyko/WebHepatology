@@ -1,0 +1,118 @@
+{
+  "question": "Which compounds or molecules have evidence for improving outcomes in decompensated NASH cirrhosis and liver failure?",
+  "answer": "HYPOTHESIS: The most promising treatment direction appears to be targeting fibrosis and inflammation in NASH cirrhosis, potentially with a combination of antifibrotic and anti-inflammatory agents.\n\nMECHANISM: Targeting fibrosis and inflammation through antifibrotic and anti-inflammatory pathways, such as inhibiting TGF-\u03b2 signaling ([7]) and reducing oxidative stress ([1]).\n\nSUPPORTING EVIDENCE:\n\n\u2022 Emricasan, a pan-caspase inhibitor, showed no significant effect on decompensation events or liver function in patients with decompensated NASH cirrhosis ([3]).\n\u2022 Regression of fibrosis was associated with a reduction in liver-related complications in patients with compensated cirrhosis due to NASH ([7]).\n\u2022 Non-invasive biomarkers such as NAFLD fibrosis score (NFS), Fibrosis-4 (FIB-4), and Enhanced Liver Fibrosis (ELF) have prognostic value in predicting decompensation events in NASH cirrhosis ([8]).\n\nGAPS & CONTRADICTIONS:\n\n* Limited availability of effective treatments for NASH cirrhosis\n* Unclear understanding of the relative efficacy of different pharmacological agents for treating NASH\n* Need for more research on surrogate endpoints and non-invasive biomarkers in clinical trials\n\nCONFIDENCE: Medium. While there is some evidence supporting the importance of targeting fibrosis and inflammation in NASH cirrhosis, the effectiveness of specific treatments remains uncertain, and more research is needed to fully understand the underlying biology and identify effective therapeutic strategies.\n\nConclusion: Maybe. There is some evidence suggesting that targeting fibrosis and inflammation may be beneficial in NASH cirrhosis, but the field is still in its early stages, and more research is required to confirm these findings and develop effective treatments.",
+  "references": [
+    {
+      "n": 1,
+      "source": "pubmed",
+      "id": "27727520",
+      "title": "The therapeutic landscape of non-alcoholic steatohepatitis.",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27727520/"
+    },
+    {
+      "n": 3,
+      "source": "pubmed",
+      "id": "33038432",
+      "title": "Emricasan to prevent new decompensation in patients with NASH-related decompensated cirrhosis.",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33038432/"
+    },
+    {
+      "n": 7,
+      "source": "pubmed",
+      "id": "34662449",
+      "title": "Cirrhosis regression is associated with improved clinical outcomes in patients with nonalcoholic steatohepatitis.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34662449/"
+    },
+    {
+      "n": 8,
+      "source": "pubmed",
+      "id": "38753041",
+      "title": "Non-invasive biomarkers prognostic of decompensation events in NASH cirrhosis: a systematic literature review.",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38753041/"
+    }
+  ],
+  "retrieved": [
+    {
+      "n": 1,
+      "source": "pubmed",
+      "doc_id": "27727520",
+      "title": "The therapeutic landscape of non-alcoholic steatohepatitis.",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27727520/",
+      "score": 0.8529225295964683
+    },
+    {
+      "n": 2,
+      "source": "pubmed",
+      "doc_id": "38847908",
+      "title": "Do Patients With NASH-related Cirrhosis Have Better Overall Survival Compared With Other Etiologies of Cirrhosis? A Population-based Study.",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38847908/",
+      "score": 0.8272440609328556
+    },
+    {
+      "n": 3,
+      "source": "pubmed",
+      "doc_id": "33038432",
+      "title": "Emricasan to prevent new decompensation in patients with NASH-related decompensated cirrhosis.",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33038432/",
+      "score": 0.7625683408484808
+    },
+    {
+      "n": 4,
+      "source": "pmc",
+      "doc_id": "pmid42010744",
+      "title": "Albumin Restores Endothelial Cell Mitochondrial Morphology in Patients With Decompensated Cirrhosis",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42010744/",
+      "score": 0.7392444198788202
+    },
+    {
+      "n": 5,
+      "source": "pubmed",
+      "doc_id": "35060815",
+      "title": "Nonalcoholic steatohepatitis (NASH) cirrhosis: a snapshot of therapeutic agents in clinical development and the optimal design for clinical trials.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35060815/",
+      "score": 0.720052238888727
+    },
+    {
+      "n": 6,
+      "source": "pmc",
+      "doc_id": "pmid34435378",
+      "title": "Systematic review and network meta-analysis: comparative efficacy of pharmacologic therapies for fibrosis improvement and resolution of NASH",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34435378/",
+      "score": 0.71698597537158
+    },
+    {
+      "n": 7,
+      "source": "pubmed",
+      "doc_id": "34662449",
+      "title": "Cirrhosis regression is associated with improved clinical outcomes in patients with nonalcoholic steatohepatitis.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34662449/",
+      "score": 0.6940985491124911
+    },
+    {
+      "n": 8,
+      "source": "pubmed",
+      "doc_id": "38753041",
+      "title": "Non-invasive biomarkers prognostic of decompensation events in NASH cirrhosis: a systematic literature review.",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38753041/",
+      "score": 0.6466100884682405
+    }
+  ],
+  "unsupported": {
+    "numbers": [],
+    "drugs": []
+  },
+  "model": "base",
+  "timestamp": "2026-09-06T19:13:29.759646"
+}

@@ -1,0 +1,13 @@
+{
+  "n": 68,
+  "model": "v5",
+  "probe_acc": 0.9411764705882353,
+  "probed_share": 0.8382352941176471,
+  "q_quality": 3.5555555555555554,
+  "plan_quality": 2.8823529411764706,
+  "cites3": 0.7794117647058824,
+  "unsupported_mean": 3.176470588235294,
+  "judge": "kimi",
+  "n_judged_q": 54,
+  "n_judged_plan": 68
+}

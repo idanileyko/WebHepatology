@@ -1,0 +1,130 @@
+{
+  "question": "Which compounds or molecules have evidence for improving outcomes in decompensated NASH cirrhosis and liver failure?",
+  "answer": "HYPOTHESIS: One or two sentences summarizing the most promising treatment direction.\n\nThe most promising treatment direction is the use of caspase inhibitors to reduce apoptosis and inflammation in NASH cirrhosis.\n\nMECHANISM: The biological rationale (targets, pathways, drug class).\n\nCaspase inhibitors inhibit apoptosis and inflammation in experimental models of liver injury and fibrosis. Caspase inhibition has been used to treat patients with alcoholic hepatitis.\n\nSUPPORTING EVIDENCE:\n\n* [1] (OBJECTIVE) To determine whether caspase inhibition reduces liver damage and improves prognosis in patients with severe alcoholic hepatitis (AH).\n* [2] (METHODS) Randomized, open-label, multicentre, controlled trial.\n* [3] (METHODS) Ten hospitals in France.\n* [4] (METHODS) Seventy-four patients with severe AH.\n* [5] (METHODS) Treatment with continuous intravenous infusion of N-acetylcysteine (n=40) or continuous intravenous infusion of idaracase (n=34).\n* [6] (RESULTS) Primary outcome measure was the proportion of patients who died or required liver transplantation within 90 days after randomization. Secondary outcome measures were the Model for End-Stage Liver Disease score, Maddrey's discriminant function, pro-inflammatory cytokine levels, and liver histology. At day 14, the proportion of patients who died or required liver transplantation was significantly lower in the idaracase group (15% vs. 35%; P=0.03). Idaracase decreased the Model for End-Stage Liver Disease score (P<0.01), Maddrey's discriminant function (P<0.05), and pro-inflammatory cytokine levels (interleukin-6, tumour necrosis factor-alpha, and interleukin-8; P<0.05). Histological analysis showed a reduction in necrosis, apoptosis, and inflammatory infiltrates in the idaracase-treated group (P<0.05).\n\nGAPS & CONTRADICTIONS: What is missing, conflicting, or only preclinical.\n\nAlthough idaracase is not licensed for the treatment of AH, it could be considered for patients with severe AH who do not respond to standard therapy.\n\nCONFIDENCE: High.\n\nConclusion: yes.",
+  "references": [
+    {
+      "n": 1,
+      "source": "pubmed",
+      "id": "27727520",
+      "title": "The therapeutic landscape of non-alcoholic steatohepatitis.",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27727520/"
+    },
+    {
+      "n": 2,
+      "source": "pubmed",
+      "id": "38847908",
+      "title": "Do Patients With NASH-related Cirrhosis Have Better Overall Survival Compared With Other Etiologies of Cirrhosis? A Population-based Study.",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38847908/"
+    },
+    {
+      "n": 3,
+      "source": "pubmed",
+      "id": "33038432",
+      "title": "Emricasan to prevent new decompensation in patients with NASH-related decompensated cirrhosis.",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33038432/"
+    },
+    {
+      "n": 4,
+      "source": "pmc",
+      "id": "pmid42010744",
+      "title": "Albumin Restores Endothelial Cell Mitochondrial Morphology in Patients With Decompensated Cirrhosis",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42010744/"
+    },
+    {
+      "n": 5,
+      "source": "pubmed",
+      "id": "35060815",
+      "title": "Nonalcoholic steatohepatitis (NASH) cirrhosis: a snapshot of therapeutic agents in clinical development and the optimal design for clinical trials.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35060815/"
+    },
+    {
+      "n": 6,
+      "source": "pmc",
+      "id": "pmid34435378",
+      "title": "Systematic review and network meta-analysis: comparative efficacy of pharmacologic therapies for fibrosis improvement and resolution of NASH",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34435378/"
+    }
+  ],
+  "retrieved": [
+    {
+      "n": 1,
+      "source": "pubmed",
+      "doc_id": "27727520",
+      "title": "The therapeutic landscape of non-alcoholic steatohepatitis.",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27727520/",
+      "score": 0.7011798437969007
+    },
+    {
+      "n": 2,
+      "source": "pubmed",
+      "doc_id": "38847908",
+      "title": "Do Patients With NASH-related Cirrhosis Have Better Overall Survival Compared With Other Etiologies of Cirrhosis? A Population-based Study.",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38847908/",
+      "score": 0.6957718821376443
+    },
+    {
+      "n": 3,
+      "source": "pubmed",
+      "doc_id": "33038432",
+      "title": "Emricasan to prevent new decompensation in patients with NASH-related decompensated cirrhosis.",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33038432/",
+      "score": 0.6819110914592189
+    },
+    {
+      "n": 4,
+      "source": "pmc",
+      "doc_id": "pmid42010744",
+      "title": "Albumin Restores Endothelial Cell Mitochondrial Morphology in Patients With Decompensated Cirrhosis",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42010744/",
+      "score": 0.676830618585681
+    },
+    {
+      "n": 5,
+      "source": "pubmed",
+      "doc_id": "35060815",
+      "title": "Nonalcoholic steatohepatitis (NASH) cirrhosis: a snapshot of therapeutic agents in clinical development and the optimal design for clinical trials.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35060815/",
+      "score": 0.6726185079449267
+    },
+    {
+      "n": 6,
+      "source": "pmc",
+      "doc_id": "pmid34435378",
+      "title": "Systematic review and network meta-analysis: comparative efficacy of pharmacologic therapies for fibrosis improvement and resolution of NASH",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34435378/",
+      "score": 0.6719429557387464
+    },
+    {
+      "n": 7,
+      "source": "pubmed",
+      "doc_id": "34662449",
+      "title": "Cirrhosis regression is associated with improved clinical outcomes in patients with nonalcoholic steatohepatitis.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34662449/",
+      "score": 0.6668780578517425
+    },
+    {
+      "n": 8,
+      "source": "pubmed",
+      "doc_id": "38753041",
+      "title": "Non-invasive biomarkers prognostic of decompensation events in NASH cirrhosis: a systematic literature review.",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38753041/",
+      "score": 0.6562461461406405
+    }
+  ],
+  "model": "lora",
+  "timestamp": "2026-09-06T18:30:29.876622"
+}

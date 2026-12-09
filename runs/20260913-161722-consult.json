@@ -1,0 +1,154 @@
+{
+  "mode": "consult",
+  "case": "what is a novel treatment option for stage 4 liver failure?",
+  "turns": [
+    {
+      "role": "user",
+      "content": "what is a novel treatment option for stage 4 liver failure?"
+    },
+    {
+      "role": "assistant",
+      "content": "ASSESSMENT: Therapeutic plasma exchange (PE) and molecular adsorbent recirculating system (MARS) are emerging supportive options for ACLF, with some survival signal; liver transplantation remains the definitive therapy.\nDIFFERENTIAL & CONTRIBUTORS: ACLF [3]; acute liver failure with high MELD [7]; end-stage liver disease with disrupted HNF4\u03b12/nuclear localization [6]; spontaneous survivors have poor long-term outcomes [4].\nPLAN: 1. Evaluate for liver transplantation candidacy given organ availability [1][6]. 2. Consider PE for ACLF with grade III-IV HE and cytokine storm, as it reduces systemic inflammation and improves MOF [5]. 3. Consider MARS as bridge-to-transplant or for refractory HE/HRS, with evidence for improved hemodynamics and biomarkers [7][8]. 4. For acetaminophen-induced ALF, MARS showed improved MAP, creatinine, lactate, and ammonia in propensity-matched analysis [8]. 5. Continue standard medical therapy including lactulose for HE [5] (not in excerpts: albumin, antibiotics per local protocol).\nRED FLAGS & MONITORING: Escalate to transplant center if ACLF progresses despite 48-72h of medical therapy; monitor for MOF progression (HE grade, AKI stage, vasopressor requirement); reassess ammonia trend q12h if PE considered [5].\nEVIDENCE: [1] DIALIVE RCT (small sample, no mortality benefit in ACLF) - [5] PE improves systemic inflammation and lowers MOF in ACLF (AARC data); rifaximin + lactulose did not improve survival in ACLF (RCT negative) - [6] HNF4\u03b12 re-expression corrected transcriptional network in ex vivo human hepatocytes - [7] MARS improved biochemical markers in AF/ACLF, bridged to transplant with favorable post-transplant outcomes - [8] MARS associated with increased 21-day transplant-free survival in propensity-matched AF (OR 1.90, p=0.03), with hemodynamic and toxin improvements in acetaminophen and non-acetaminophen subgroups.\nCONFIDENCE: Medium - supportive signals for PE and MARS in small/retrospective studies, no large RCT proving survival benefit; HNF4\u03b12 remains preclinical."
+    }
+  ],
+  "answer": "ASSESSMENT: Therapeutic plasma exchange (PE) and molecular adsorbent recirculating system (MARS) are emerging supportive options for ACLF, with some survival signal; liver transplantation remains the definitive therapy.\nDIFFERENTIAL & CONTRIBUTORS: ACLF [3]; acute liver failure with high MELD [7]; end-stage liver disease with disrupted HNF4\u03b12/nuclear localization [6]; spontaneous survivors have poor long-term outcomes [4].\nPLAN: 1. Evaluate for liver transplantation candidacy given organ availability [1][6]. 2. Consider PE for ACLF with grade III-IV HE and cytokine storm, as it reduces systemic inflammation and improves MOF [5]. 3. Consider MARS as bridge-to-transplant or for refractory HE/HRS, with evidence for improved hemodynamics and biomarkers [7][8]. 4. For acetaminophen-induced ALF, MARS showed improved MAP, creatinine, lactate, and ammonia in propensity-matched analysis [8]. 5. Continue standard medical therapy including lactulose for HE [5] (not in excerpts: albumin, antibiotics per local protocol).\nRED FLAGS & MONITORING: Escalate to transplant center if ACLF progresses despite 48-72h of medical therapy; monitor for MOF progression (HE grade, AKI stage, vasopressor requirement); reassess ammonia trend q12h if PE considered [5].\nEVIDENCE: [1] DIALIVE RCT (small sample, no mortality benefit in ACLF) - [5] PE improves systemic inflammation and lowers MOF in ACLF (AARC data); rifaximin + lactulose did not improve survival in ACLF (RCT negative) - [6] HNF4\u03b12 re-expression corrected transcriptional network in ex vivo human hepatocytes - [7] MARS improved biochemical markers in AF/ACLF, bridged to transplant with favorable post-transplant outcomes - [8] MARS associated with increased 21-day transplant-free survival in propensity-matched AF (OR 1.90, p=0.03), with hemodynamic and toxin improvements in acetaminophen and non-acetaminophen subgroups.\nCONFIDENCE: Medium - supportive signals for PE and MARS in small/retrospective studies, no large RCT proving survival benefit; HNF4\u03b12 remains preclinical.",
+  "references": [
+    {
+      "n": 1,
+      "source": "pmc",
+      "id": "pmid41007756",
+      "title": "Acute-on-Chronic Liver Failure\u2014Current Management and Future Perspectives",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41007756/"
+    },
+    {
+      "n": 3,
+      "source": "textbook",
+      "id": "url_65f6ff8a64b6",
+      "title": "Hepatology - A Clinical Textbook, 11th ed. 2024-2025 (Mauss, Berg, Rockstroh, Sarrazin, Wedemeyer)",
+      "year": 2024,
+      "url": "https://www.hepatologytextbook.com/download/hepatology2024.pdf"
+    },
+    {
+      "n": 4,
+      "source": "oai",
+      "id": "c4c7bfec31d213d4",
+      "title": "Short and long-term outcomes of acute liver failure",
+      "year": 2022,
+      "url": "https://hdl.handle.net/1842/38644"
+    },
+    {
+      "n": 5,
+      "source": "pmc",
+      "id": "pmid39961976",
+      "title": "Acute-on-chronic liver failure (ACLF): the \u2018Kyoto Consensus\u2019\u2014steps from Asia",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39961976/"
+    },
+    {
+      "n": 6,
+      "source": "s2",
+      "id": "21414c5b2e7ceb8748ce5013e4b33da3e4c1f8e4",
+      "title": "Hepatocyte Nuclear Factor 4 alpha 2 Messenger RNA Reprograms Liver\u2010Enriched Transcription Factors and Functional Proteins in End\u2010Stage Cirrhotic Human Hepatocytes",
+      "year": 2021,
+      "url": "https://www.semanticscholar.org/paper/21414c5b2e7ceb8748ce5013e4b33da3e4c1f8e4"
+    },
+    {
+      "n": 7,
+      "source": "textbook",
+      "id": "NBK430685_0a7d4b7417b9",
+      "title": "StatPearls: Molecular Absorbent Recirculating System",
+      "year": null,
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/"
+    },
+    {
+      "n": 8,
+      "source": "s2",
+      "id": "12b0f264018f15a707421dda62f93f6180baed38",
+      "title": "Use of the Molecular Adsorbent Recirculating System in Acute Liver Failure: Results of a Multicenter Propensity Score-Matched Study*",
+      "year": 2021,
+      "url": "https://www.semanticscholar.org/paper/12b0f264018f15a707421dda62f93f6180baed38"
+    }
+  ],
+  "retrieved": [
+    {
+      "n": 1,
+      "source": "pmc",
+      "doc_id": "pmid41007756",
+      "title": "Acute-on-Chronic Liver Failure\u2014Current Management and Future Perspectives",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41007756/",
+      "score": 0.7188294153538636
+    },
+    {
+      "n": 2,
+      "source": "clinicaltrials",
+      "doc_id": "NCT00614146",
+      "title": "Recompensation of Exacerbated Liver Insufficiency With Hyperbilirubinemia and/or Encephalopathy and/or Renal Failure",
+      "year": 2003,
+      "url": "https://clinicaltrials.gov/study/NCT00614146",
+      "score": 0.6084144239815278
+    },
+    {
+      "n": 3,
+      "source": "textbook",
+      "doc_id": "url_65f6ff8a64b6",
+      "title": "Hepatology - A Clinical Textbook, 11th ed. 2024-2025 (Mauss, Berg, Rockstroh, Sarrazin, Wedemeyer)",
+      "year": 2024,
+      "url": "https://www.hepatologytextbook.com/download/hepatology2024.pdf",
+      "score": 0.6016750437268227
+    },
+    {
+      "n": 4,
+      "source": "oai",
+      "doc_id": "c4c7bfec31d213d4",
+      "title": "Short and long-term outcomes of acute liver failure",
+      "year": 2022,
+      "url": "https://hdl.handle.net/1842/38644",
+      "score": 0.5990721461575879
+    },
+    {
+      "n": 5,
+      "source": "pmc",
+      "doc_id": "pmid39961976",
+      "title": "Acute-on-chronic liver failure (ACLF): the \u2018Kyoto Consensus\u2019\u2014steps from Asia",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39961976/",
+      "score": 0.5725206686771444
+    },
+    {
+      "n": 6,
+      "source": "s2",
+      "doc_id": "21414c5b2e7ceb8748ce5013e4b33da3e4c1f8e4",
+      "title": "Hepatocyte Nuclear Factor 4 alpha 2 Messenger RNA Reprograms Liver\u2010Enriched Transcription Factors and Functional Proteins in End\u2010Stage Cirrhotic Human Hepatocytes",
+      "year": 2021,
+      "url": "https://www.semanticscholar.org/paper/21414c5b2e7ceb8748ce5013e4b33da3e4c1f8e4",
+      "score": 0.4632469354658921
+    },
+    {
+      "n": 7,
+      "source": "textbook",
+      "doc_id": "NBK430685_0a7d4b7417b9",
+      "title": "StatPearls: Molecular Absorbent Recirculating System",
+      "year": null,
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+      "score": 0.4189876248292628
+    },
+    {
+      "n": 8,
+      "source": "s2",
+      "doc_id": "12b0f264018f15a707421dda62f93f6180baed38",
+      "title": "Use of the Molecular Adsorbent Recirculating System in Acute Liver Failure: Results of a Multicenter Propensity Score-Matched Study*",
+      "year": 2021,
+      "url": "https://www.semanticscholar.org/paper/12b0f264018f15a707421dda62f93f6180baed38",
+      "score": 0.3932822461223781
+    }
+  ],
+  "unsupported": {
+    "numbers": [],
+    "drugs": []
+  },
+  "probed": false,
+  "model": "lora",
+  "timestamp": "2026-09-13T16:17:22.511910"
+}

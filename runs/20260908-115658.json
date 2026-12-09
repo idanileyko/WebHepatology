@@ -1,0 +1,94 @@
+{
+  "question": "Which compounds or molecules have evidence for improving outcomes in decompensated NASH cirrhosis and liver failure?",
+  "answer": "HYPOTHESIS: Emricasan may improve portal hypertension and liver function in patients with decompensated NASH cirrhosis, potentially reducing decompensation events and improving survival, although the current evidence does not support this hypothesis [6].\n\nMECHANISM: Emricasan is a pan-caspase inhibitor that inhibits excessive apoptosis and inflammation, which contribute to hepatic steatosis and lipotoxicity in NASH [6]. It has also been shown to decrease portal pressure and improve synthetic function in mouse models of carbon tetrachloride-induced cirrhosis [6]. The mechanism of action appears to involve inhibition of caspases, which are central regulators of apoptosis and inflammation in the liver [6].\n\nSUPPORTING EVIDENCE: * No significant differences in event rates were observed between emricasan-treated patients and placebo controls, with hazard ratios of 1.02 (95% CI 0.59\u20131.77) for 5 mg emricasan and 1.28 (95% CI 0.75\u20132.21) for 25 mg emricasan [6]. * MELD-Na score progression was the most common outcome among treated patients [6]. * No significant effects were observed on MELD-Na score, international normalized ratio, total serum bilirubin, albumin level, or Child-Pugh score [6].\n\nGAPS & CONTRADICTIONS: The lack of significant differences in event rates and liver function parameters suggests that emricasan may not effectively reduce decompensation events or improve survival in decompensated NASH cirrhosis [6]. The study's negative findings contradict the mechanistic hypotheses proposed earlier [6].\n\nCONFIDENCE: no.\n\nConclusion: maybe.",
+  "references": [
+    {
+      "n": 6,
+      "source": "pubmed",
+      "id": "33038432",
+      "title": "Emricasan to prevent new decompensation in patients with NASH-related decompensated cirrhosis.",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33038432/"
+    }
+  ],
+  "retrieved": [
+    {
+      "n": 1,
+      "source": "pmc",
+      "doc_id": "pmid41140983",
+      "title": "Efficacy of Human Albumin Infusion in Advanced Cirrhosis and Acute-on-Chronic Liver Failure: Implications for Renal Protection and Oncologic Outcomes",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41140983/",
+      "score": 0.8697205360480145
+    },
+    {
+      "n": 2,
+      "source": "pubmed",
+      "doc_id": "27727520",
+      "title": "The therapeutic landscape of non-alcoholic steatohepatitis.",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27727520/",
+      "score": 0.8529225295964683
+    },
+    {
+      "n": 3,
+      "source": "pubmed",
+      "doc_id": "38847908",
+      "title": "Do Patients With NASH-related Cirrhosis Have Better Overall Survival Compared With Other Etiologies of Cirrhosis? A Population-based Study.",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38847908/",
+      "score": 0.8272440609328556
+    },
+    {
+      "n": 4,
+      "source": "textbook",
+      "doc_id": "NBK430685_4f1e8af6dd0b",
+      "title": "StatPearls: Nonalcoholic Steatohepatitis (NASH)",
+      "year": null,
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+      "score": 0.8099204751233899
+    },
+    {
+      "n": 5,
+      "source": "s2",
+      "doc_id": "0e84c1f702d07f3f40177d160f68882910c6fff7",
+      "title": "Improvement of liver function and glycemic control with Combination of DPP-4 inhibitors and GLP-1 agonists in type II diabetes mellitus patients with non-alcoholic steatohepatitis",
+      "year": 2020,
+      "url": "https://www.semanticscholar.org/paper/0e84c1f702d07f3f40177d160f68882910c6fff7",
+      "score": 0.766175904553079
+    },
+    {
+      "n": 6,
+      "source": "pubmed",
+      "doc_id": "33038432",
+      "title": "Emricasan to prevent new decompensation in patients with NASH-related decompensated cirrhosis.",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33038432/",
+      "score": 0.7625683408484808
+    },
+    {
+      "n": 7,
+      "source": "pmc",
+      "doc_id": "pmid42010744",
+      "title": "Albumin Restores Endothelial Cell Mitochondrial Morphology in Patients With Decompensated Cirrhosis",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42010744/",
+      "score": 0.7392444198788202
+    },
+    {
+      "n": 8,
+      "source": "s2",
+      "doc_id": "16524731a077784c4aa4098c72d14551d499fa3f",
+      "title": "New Insights About Albumin and Liver Disease.",
+      "year": 2018,
+      "url": "https://www.semanticscholar.org/paper/16524731a077784c4aa4098c72d14551d499fa3f",
+      "score": 0.7326136364056695
+    }
+  ],
+  "unsupported": {
+    "numbers": [],
+    "drugs": []
+  },
+  "model": "lora",
+  "timestamp": "2026-09-08T11:56:58.465077"
+}

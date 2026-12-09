@@ -1,0 +1,65 @@
+# Virtual environment
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Model weights and adapters
+medical-model-output*/
+lora-adapter*/
+checkpoints/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+
+# Corpus, chunks, vector DB
+qdrant_db/
+data/raw/
+data/books/
+data/pdfs/
+data/*.jsonl
+data/oai_check.json
+
+# Generated training data
+sft_*.jsonl
+
+# Consult dialogue outputs
+runs/consult_outputs_*.jsonl
+
+# Cloud upload bundles
+medmodel_cloud*.zip
+cloud/parts/
+cloud/parts_v5/
+
+# Downloaded benchmark datasets (auto-fetched by eval_medqa.py)
+medqa/
+mmlu/
+medmcqa/
+
+# Logs and caches
+logs/
+*.log
+unsloth_compiled_cache/
+.cache/
+
+# Secrets and env
+secrets.env
+.env
+*.key
+*.pem
+
+# Backup files
+*.bak_*
+
+# Claude outputs (dev notes)
+Claude outputs/
+
+# Misc
+.DS_Store
+Thumbs.db
+*.swp
+*~

@@ -1,0 +1,94 @@
+{
+  "question": "Which compounds or molecules have evidence for improving outcomes in decompensated NASH cirrhosis and liver failure?",
+  "answer": "The excerpt describes several pharmacological classes being investigated for NASH cirrhosis, though none have yet received FDA approval. PPAR agonists demonstrated insulin-sensitizing effects and some liver-specific improvements but were associated with increased body weight [3]. GLP-1 analogues like semaglutide showed strong ability to resolve NASH and improve cardiovascular health, but did not statistically significantly improve fibrosis [3]. TR-b agonists improved liver fat and biomarkers of cardiovascular disease plus significant NASH resolution, but not strong anti-fibrotic effect [3]. FGF21 analogs with balanced receptor agonism and sustained exposure appeared to show the most promising pharmacological profiles, with the largest reported decreases in liver fat of any therapeutic mechanism tested in NASH patients, alongside encouraging signs of resolving NASH histology and fibrosis after relatively short-term treatment [3]. However, across the field, each mechanistic class delivers improvements in only subsets of liver histology, whole-body metabolism, or cardiovascular risk profile, rather than all three [3].\n\nHYPOTHESIS: FGF21 analogs may offer balanced pleiotropic benefits for NASH, but no established treatment is yet FDA-approved.\n\nMECHANISM: FGF21 acts via balanced agonism of FGFR1c, FGFR2c, and FGFR3c receptors [3]. FGF21 analogs with balanced receptor agonism and sustained exposure show greatest promise [3]. Mechanisms other than FGF21\u2014PPAR agonists, GLP-1 analogues, TR-b agonists\u2014each produce distinct but incomplete benefits: PPARs improve insulin sensitivity and liver histology but worsen dyslipidemia; GLP-1 analogues resolve NASH and improve cardiovascular health without fibrosis improvement; TR-b agonists improve liver fat and CV markers with limited fibrosis benefit [3].\n\nSUPPORTING EVIDENCE: * FGF21 analogs: largest reported decrease in liver fat, NASH histology and fibrosis improvement [3] * PPAR agonists: insulin sensitization, some liver-specific improvements, but increased body weight [3] * GLP-1 analogues: NASH resolution, cardiovascular health improvement, no fibrosis improvement [3] * TR-b agonists: liver fat and CV biomarker improvement, significant NASH resolution, weak fibrosis benefit [3]\n\nGAPS & CONTRADICTIONS: No FDA-approved therapies exist for NASH. Each mechanistic class improves only subsets of liver histology, whole-body metabolism, or cardiovascular risk profile, not all three [3]. Some mechanisms worsen cardiovascular risk despite improving liver health, incompatible with long-term use in high-risk patients [3]. Limited data on safety and durability of FGF21 analog effects [3].\n\nCONFIDENCE: medium. The excerpt identifies multiple active areas of investigation but emphasizes that no NASH therapies have reached FDA approval and that each mechanistic class offers only partial benefits, limiting confidence in near-term clinical application.\n\nConclusion: maybe.",
+  "references": [
+    {
+      "n": 3,
+      "source": "pmc",
+      "id": "pmid34435378",
+      "title": "Systematic review and network meta-analysis: comparative efficacy of pharmacologic therapies for fibrosis improvement and resolution of NASH",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34435378/"
+    }
+  ],
+  "retrieved": [
+    {
+      "n": 1,
+      "source": "s2",
+      "doc_id": "0e84c1f702d07f3f40177d160f68882910c6fff7",
+      "title": "Improvement of liver function and glycemic control with Combination of DPP-4 inhibitors and GLP-1 agonists in type II diabetes mellitus patients with non-alcoholic steatohepatitis",
+      "year": 2020,
+      "url": "https://www.semanticscholar.org/paper/0e84c1f702d07f3f40177d160f68882910c6fff7",
+      "score": 0.766175904553079
+    },
+    {
+      "n": 2,
+      "source": "pubmed",
+      "doc_id": "35060815",
+      "title": "Nonalcoholic steatohepatitis (NASH) cirrhosis: a snapshot of therapeutic agents in clinical development and the optimal design for clinical trials.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35060815/",
+      "score": 0.720052238888727
+    },
+    {
+      "n": 3,
+      "source": "pmc",
+      "doc_id": "pmid34435378",
+      "title": "Systematic review and network meta-analysis: comparative efficacy of pharmacologic therapies for fibrosis improvement and resolution of NASH",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34435378/",
+      "score": 0.71698597537158
+    },
+    {
+      "n": 4,
+      "source": "pubmed",
+      "doc_id": "34662449",
+      "title": "Cirrhosis regression is associated with improved clinical outcomes in patients with nonalcoholic steatohepatitis.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34662449/",
+      "score": 0.6940985491124911
+    },
+    {
+      "n": 5,
+      "source": "pubmed",
+      "doc_id": "38753041",
+      "title": "Non-invasive biomarkers prognostic of decompensation events in NASH cirrhosis: a systematic literature review.",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38753041/",
+      "score": 0.6466100884682405
+    },
+    {
+      "n": 6,
+      "source": "s2",
+      "doc_id": "05c13ceb0980c9ba44503a3e62493e87d41e3740",
+      "title": "FGF21: An Emerging Therapeutic Target for Non-Alcoholic Steatohepatitis and Related Metabolic Diseases",
+      "year": 2020,
+      "url": "https://www.semanticscholar.org/paper/05c13ceb0980c9ba44503a3e62493e87d41e3740",
+      "score": 0.6206290835453244
+    },
+    {
+      "n": 7,
+      "source": "s2",
+      "doc_id": "345be29d82c0a5663e95aaadd46cfef1e38f6b7d",
+      "title": "Editorial: Feeling better about NASH\u2014Authors' reply",
+      "year": 2023,
+      "url": "https://www.semanticscholar.org/paper/345be29d82c0a5663e95aaadd46cfef1e38f6b7d",
+      "score": 0.6172765594993974
+    },
+    {
+      "n": 8,
+      "source": "pubmed",
+      "doc_id": "33711479",
+      "title": "Treatment Candidacy for Pharmacologic Therapies for NASH.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33711479/",
+      "score": 0.584514303114948
+    }
+  ],
+  "unsupported": {
+    "numbers": [],
+    "drugs": []
+  },
+  "model": "lora",
+  "timestamp": "2026-09-08T06:18:36.635057"
+}

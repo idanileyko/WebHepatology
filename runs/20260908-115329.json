@@ -1,0 +1,94 @@
+{
+  "question": "Which compounds or molecules have evidence for improving outcomes in decompensated NASH cirrhosis and liver failure?",
+  "answer": "**HYPOTHESIS:** Targeting the combination of glucagon-like peptide 1 receptor agonist (GLP-1 receptor agonist) and dipeptidyl peptidase-4 inhibitor (DDP-4 inhibitor) may offer a promising approach to improving outcomes in decompensated NASH cirrhitis.\n\n**MECHANISM:** The mechanism underlying this hypothesis is the regulation of glucose metabolism and insulin sensitivity, which may help reduce liver damage and inflammation associated with NASH. This is based on the observation that GLP-1 receptor agonists and DDP-4 inhibitors have been shown to improve glycemic control and reduce liver fat content in patients with diabetes and NASH ([5]).\n\n**SUPPORTING EVIDENCE:**\n\n\u2022 Combination therapy with GLP-1 receptor agonist and DDP-4 inhibitor improved liver function and glycemic control in a patient with NASH and type 2 diabetes ([5]).\n\u2022 GLP-1 receptor agonists and DDP-4 inhibitors have been shown to reduce liver fat content and improve insulin sensitivity in patients with diabetes ([5]).\n\n**GAPS & CONTRADICTIONS:** While there is evidence supporting the potential benefits of combining GLP-1 receptor agonists and DDP-4 inhibitors in treating NASH, more research is needed to fully understand their effects on decompensated NASH cirrhosis. Additionally, the study mentioned in [5] was a single case report, and larger-scale studies are required to confirm these findings.\n\n**CONFIDENCE:** Medium. While there is some evidence suggesting the potential benefits of combining GLP-1 receptor agonists and DDP-4 inhibitors in treating NASH, more research is needed to establish their effectiveness in decompensated NASH cirrhosis.\n\n**Conclusion:** Maybe. There is some evidence supporting the potential benefits of combining GLP-1 receptor agonists and DDP-4 inhibitors in treating NASH, but more research is needed to confirm these findings and determine their effectiveness in decompensated NASH cirrhosis.",
+  "references": [
+    {
+      "n": 5,
+      "source": "s2",
+      "id": "0e84c1f702d07f3f40177d160f68882910c6fff7",
+      "title": "Improvement of liver function and glycemic control with Combination of DPP-4 inhibitors and GLP-1 agonists in type II diabetes mellitus patients with non-alcoholic steatohepatitis",
+      "year": 2020,
+      "url": "https://www.semanticscholar.org/paper/0e84c1f702d07f3f40177d160f68882910c6fff7"
+    }
+  ],
+  "retrieved": [
+    {
+      "n": 1,
+      "source": "pmc",
+      "doc_id": "pmid41140983",
+      "title": "Efficacy of Human Albumin Infusion in Advanced Cirrhosis and Acute-on-Chronic Liver Failure: Implications for Renal Protection and Oncologic Outcomes",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41140983/",
+      "score": 0.8697205360480145
+    },
+    {
+      "n": 2,
+      "source": "pubmed",
+      "doc_id": "27727520",
+      "title": "The therapeutic landscape of non-alcoholic steatohepatitis.",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27727520/",
+      "score": 0.8529225295964683
+    },
+    {
+      "n": 3,
+      "source": "pubmed",
+      "doc_id": "38847908",
+      "title": "Do Patients With NASH-related Cirrhosis Have Better Overall Survival Compared With Other Etiologies of Cirrhosis? A Population-based Study.",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38847908/",
+      "score": 0.8272440609328556
+    },
+    {
+      "n": 4,
+      "source": "textbook",
+      "doc_id": "NBK430685_4f1e8af6dd0b",
+      "title": "StatPearls: Nonalcoholic Steatohepatitis (NASH)",
+      "year": null,
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+      "score": 0.8099204751233899
+    },
+    {
+      "n": 5,
+      "source": "s2",
+      "doc_id": "0e84c1f702d07f3f40177d160f68882910c6fff7",
+      "title": "Improvement of liver function and glycemic control with Combination of DPP-4 inhibitors and GLP-1 agonists in type II diabetes mellitus patients with non-alcoholic steatohepatitis",
+      "year": 2020,
+      "url": "https://www.semanticscholar.org/paper/0e84c1f702d07f3f40177d160f68882910c6fff7",
+      "score": 0.766175904553079
+    },
+    {
+      "n": 6,
+      "source": "pubmed",
+      "doc_id": "33038432",
+      "title": "Emricasan to prevent new decompensation in patients with NASH-related decompensated cirrhosis.",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33038432/",
+      "score": 0.7625683408484808
+    },
+    {
+      "n": 7,
+      "source": "pmc",
+      "doc_id": "pmid42010744",
+      "title": "Albumin Restores Endothelial Cell Mitochondrial Morphology in Patients With Decompensated Cirrhosis",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42010744/",
+      "score": 0.7392444198788202
+    },
+    {
+      "n": 8,
+      "source": "s2",
+      "doc_id": "16524731a077784c4aa4098c72d14551d499fa3f",
+      "title": "New Insights About Albumin and Liver Disease.",
+      "year": 2018,
+      "url": "https://www.semanticscholar.org/paper/16524731a077784c4aa4098c72d14551d499fa3f",
+      "score": 0.7326136364056695
+    }
+  ],
+  "unsupported": {
+    "numbers": [],
+    "drugs": []
+  },
+  "model": "base",
+  "timestamp": "2026-09-08T11:53:29.046690"
+}

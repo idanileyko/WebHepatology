@@ -1,0 +1,39 @@
+{
+  "model": "v6-live",
+  "n_cap": 0,
+  "medqa": {
+    "n": 1273,
+    "acc": 0.5467399842890809
+  },
+  "mmlu_med": {
+    "n": 945,
+    "acc": 0.6846560846560846,
+    "by_subject": {
+      "clinical_knowledge": 0.660377358490566,
+      "professional_medicine": 0.7352941176470589,
+      "college_medicine": 0.6473988439306358,
+      "anatomy": 0.6148148148148148,
+      "medical_genetics": 0.77
+    }
+  },
+  "medmcqa": {
+    "n": 500,
+    "acc": 0.526
+  },
+  "liver": {
+    "n": 282,
+    "acc": 0.5921985815602837,
+    "by_subject": {
+      "clinical_knowledge": 0.8333333333333334,
+      "professional_medicine": 0.7777777777777778,
+      "college_medicine": 1.0,
+      "anatomy": 1.0,
+      "medical_genetics": 0.0
+    }
+  },
+  "human_anchors": {
+    "medqa_usmle_pass": 0.6,
+    "medqa_expert_clinician": 0.87,
+    "mmlu_expert_avg": 0.9
+  }
+}

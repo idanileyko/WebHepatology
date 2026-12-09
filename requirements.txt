@@ -1,0 +1,20 @@
+# Use run.bat setup (Python 3.12 venv + torch cu128 first). Manual: install torch from
+# https://download.pytorch.org/whl/cu128 first (Blackwell / RTX 5060 Ti needs CUDA 12.8+), then this file.
+
+# fine-tuning
+unsloth
+transformers>=4.46
+trl>=0.12
+peft>=0.13
+bitsandbytes>=0.45.0
+accelerate>=0.34
+datasets>=2.20
+
+# RAG
+sentence-transformers>=3.0
+einops
+qdrant-client>=1.10
+requests
+pypdf
+fonttools
+anthropic

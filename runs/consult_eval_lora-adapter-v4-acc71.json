@@ -1,0 +1,13 @@
+{
+  "n": 68,
+  "model": "lora-adapter-v4-acc71",
+  "probe_acc": 0.19117647058823528,
+  "probed_share": 0.0,
+  "q_quality": null,
+  "plan_quality": 1.5735294117647058,
+  "cites3": 0.4264705882352941,
+  "unsupported_mean": 4.205882352941177,
+  "judge": "kimi",
+  "n_judged_q": 0,
+  "n_judged_plan": 68
+}

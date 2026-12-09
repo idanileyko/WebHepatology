@@ -1,0 +1,1373 @@
+{
+ "_comment": "Batch corpus spec for ingest.py --queries. 'pubmed' is a full PubMed query (MeSH/[tiab]/Boolean). trials_* map to ClinicalTrials.gov v2 query.cond / query.intr / query.term. 'opentargets' is a plain disease name. 'name' becomes the topic tag you can filter on at query time. Queries named core-* are deliberately broad (depth for retrieval); the others are narrow high-precision slices. Optional per-query: 'fulltext': true pulls PMC open-access full text for that query's PMIDs (cap 'fulltext_max'). Top-level 'fda_labels' is a list of generic drug names for openFDA/DailyMed label sections. PDFs dropped into data/pdfs/ are ingested automatically. 'openalex' entries search OpenAlex (types: dissertation|article|review...; 'download_pdf' pulls the OA PDF for full text, cap 'pdf_max'). 'oai_pmh' entries harvest any OAI-PMH repository endpoint and keep records matching 'keywords' (ProQuest is paywalled; use university DSpace/ePrints endpoints). Set OPENALEX_MAILTO=you@example.com for OpenAlex's faster polite pool.",
+ "filters": "\"humans\"[MeSH] AND English[lang]",
+ "since": 2015,
+ "max_pubmed": 1500,
+ "max_trials": 300,
+ "queries": [
+  {
+   "name": "core-hepatic-encephalopathy",
+   "max_pubmed": 1500,
+   "pubmed": "\"Hepatic Encephalopathy\"[MeSH] AND (\"therapy\"[sh] OR \"drug therapy\"[sh] OR treatment[tiab] OR management[tiab] OR prophylaxis[tiab])",
+   "trials_cond": "hepatic encephalopathy",
+   "max_trials": 300,
+   "opentargets": "hepatic encephalopathy"
+  },
+  {
+   "name": "core-rifaximin",
+   "max_pubmed": 1500,
+   "pubmed": "\"Rifaximin\"[MeSH] OR rifaximin[tiab] OR Xifaxan[tiab]",
+   "trials_intr": "rifaximin",
+   "max_trials": 300,
+   "fulltext": true,
+   "fulltext_max": 200
+  },
+  {
+   "name": "core-midodrine",
+   "max_pubmed": 800,
+   "pubmed": "\"Midodrine\"[MeSH] OR midodrine[tiab]",
+   "trials_intr": "midodrine",
+   "max_trials": 200,
+   "fulltext": true,
+   "fulltext_max": 150
+  },
+  {
+   "name": "core-nash-cirrhosis",
+   "max_pubmed": 1500,
+   "pubmed": "(\"Non-alcoholic Fatty Liver Disease\"[MeSH] OR NASH[tiab] OR \"nonalcoholic steatohepatitis\"[tiab] OR MASH[tiab] OR \"metabolic dysfunction-associated steatohepatitis\"[tiab]) AND (\"Liver Cirrhosis\"[MeSH] OR cirrhosis[tiab] OR \"advanced fibrosis\"[tiab] OR decompensat*[tiab])",
+   "trials_cond": "NASH cirrhosis",
+   "max_trials": 300
+  },
+  {
+   "name": "core-cirrhosis-complications",
+   "max_pubmed": 1500,
+   "pubmed": "(\"Hepatorenal Syndrome\"[MeSH] OR \"Ascites\"[MeSH] OR \"Hypertension, Portal\"[MeSH] OR \"acute-on-chronic liver failure\"[tiab] OR \"spontaneous bacterial peritonitis\"[tiab]) AND (\"Liver Cirrhosis\"[MeSH] OR cirrhosis[tiab]) AND (\"therapy\"[sh] OR \"drug therapy\"[sh] OR treatment[tiab] OR management[tiab])",
+   "trials_cond": "hepatorenal syndrome OR ascites",
+   "max_trials": 300,
+   "opentargets": "MONDO_0001382"
+  },
+  {
+   "name": "core-hepatic-impairment-pharmacokinetics",
+   "max_pubmed": 1200,
+   "pubmed": "(\"hepatic impairment\"[tiab] OR \"Child-Pugh\"[tiab] OR \"Liver Cirrhosis\"[MeSH]) AND (\"Pharmacokinetics\"[MeSH] OR pharmacokinetic*[tiab] OR \"dose adjustment\"[tiab] OR \"Drug Dosage Calculations\"[MeSH])"
+  },
+  {
+   "name": "core-radical-cystectomy-outcomes",
+   "max_pubmed": 1200,
+   "pubmed": "(\"Cystectomy\"[MeSH] OR \"radical cystectomy\"[tiab] OR cystoprostatectomy[tiab]) AND (\"Postoperative Complications\"[MeSH] OR \"Perioperative Care\"[MeSH] OR \"enhanced recovery\"[tiab] OR hemodynamic*[tiab] OR \"quality of life\"[tiab])",
+   "trials_term": "radical cystectomy",
+   "max_trials": 300
+  },
+  {
+   "name": "core-orthostatic-hypotension",
+   "max_pubmed": 800,
+   "pubmed": "\"Hypotension, Orthostatic\"[MeSH] AND (\"drug therapy\"[sh] OR \"therapy\"[sh] OR midodrine[tiab] OR droxidopa[tiab] OR fludrocortisone[tiab] OR \"non-pharmacological\"[tiab])",
+   "trials_cond": "orthostatic hypotension",
+   "max_trials": 200,
+   "opentargets": "orthostatic hypotension"
+  },
+  {
+   "name": "core-prostate-cancer-treatment",
+   "max_pubmed": 1000,
+   "pubmed": "\"Prostatic Neoplasms\"[MeSH] AND (\"drug therapy\"[sh] OR \"surgery\"[sh]) AND (\"randomized controlled trial\"[pt] OR \"systematic review\"[pt] OR \"practice guideline\"[pt] OR \"meta-analysis\"[pt])"
+  },
+  {
+   "name": "core-bladder-cancer-treatment",
+   "max_pubmed": 1000,
+   "pubmed": "\"Urinary Bladder Neoplasms\"[MeSH] AND (\"drug therapy\"[sh] OR \"surgery\"[sh]) AND (\"randomized controlled trial\"[pt] OR \"systematic review\"[pt] OR \"practice guideline\"[pt] OR \"meta-analysis\"[pt])"
+  },
+  {
+   "name": "nash-cirrhosis-he-rifaximin",
+   "pubmed": "(\"Non-alcoholic Fatty Liver Disease\"[MeSH] OR \"NASH\"[tiab] OR \"nonalcoholic steatohepatitis\"[tiab]) AND (\"Liver Cirrhosis\"[MeSH] OR \"liver failure\"[tiab] OR \"decompensated cirrhosis\"[tiab]) AND (\"Hepatic Encephalopathy\"[MeSH] OR \"hyperammonemia\"[tiab]) AND (\"rifaximin\"[tiab] OR \"Rifaximin\"[MeSH])",
+   "trials_cond": "hepatic encephalopathy",
+   "trials_intr": "rifaximin",
+   "opentargets": "hepatic encephalopathy",
+   "fulltext": true,
+   "fulltext_max": 100
+  },
+  {
+   "name": "rifaximin-he-mechanism-outcomes",
+   "pubmed": "(\"rifaximin\"[tiab] OR \"Xifaxan\"[tiab]) AND (\"Hepatic Encephalopathy\"[MeSH] OR \"minimal hepatic encephalopathy\"[tiab] OR \"overt hepatic encephalopathy\"[tiab]) AND (\"gut microbiome\"[tiab] OR \"ammonia\"[tiab] OR \"intestinal flora\"[tiab] OR \"dysbiosis\"[tiab]) AND (\"secondary prophylaxis\"[tiab] OR \"recurrence prevention\"[tiab] OR \"randomized controlled trial\"[pt])",
+   "trials_cond": "cirrhosis",
+   "trials_intr": "rifaximin",
+   "fulltext": true,
+   "fulltext_max": 100
+  },
+  {
+   "name": "midodrine-cirrhosis-hrs",
+   "pubmed": "(\"midodrine\"[tiab] OR \"Midodrine\"[MeSH]) AND (\"Liver Cirrhosis\"[MeSH] OR \"Hypertension, Portal\"[MeSH] OR \"Hepatorenal Syndrome\"[MeSH] OR \"cirrhosis\"[tiab]) AND (\"splanchnic vasodilation\"[tiab] OR \"orthostatic hypotension\"[tiab] OR \"mean arterial pressure\"[tiab] OR \"Ascites\"[MeSH] OR \"spontaneous bacterial peritonitis\"[tiab] OR \"renal perfusion\"[tiab])",
+   "trials_cond": "hepatorenal syndrome OR cirrhosis",
+   "trials_intr": "midodrine",
+   "opentargets": "MONDO_0001382",
+   "fulltext": true,
+   "fulltext_max": 100
+  },
+  {
+   "name": "cystoprostatectomy-autonomic-dysfunction",
+   "pubmed": "(\"cystoprostatectomy\"[tiab] OR \"Cystectomy\"[MeSH] OR \"radical cystectomy\"[tiab] OR \"bladder removal\"[tiab]) AND (\"autonomic dysfunction\"[tiab] OR \"Hypotension, Orthostatic\"[MeSH] OR \"dysautonomia\"[tiab] OR \"hemodynamic instability\"[tiab] OR \"Blood Pressure\"[MeSH] OR \"sympathetic nervous system\"[tiab])",
+   "trials_term": "radical cystectomy AND (hypotension OR hemodynamic)",
+   "fulltext": true,
+   "fulltext_max": 50
+  },
+  {
+   "name": "prostate-bladder-surgery-liver-disease",
+   "pubmed": "(\"Prostatic Neoplasms\"[MeSH] OR \"prostate cancer\"[tiab] OR \"Urinary Bladder Neoplasms\"[MeSH] OR \"radical cystectomy\"[tiab]) AND (\"Liver Diseases\"[MeSH] OR \"hepatic impairment\"[tiab] OR \"NASH\"[tiab] OR \"cirrhosis\"[tiab]) AND (\"Postoperative Complications\"[MeSH] OR \"drug metabolism\"[tiab] OR \"pharmacokinetics\"[tiab])",
+   "trials_term": "(bladder cancer OR prostate cancer) AND (cirrhosis OR hepatic impairment)",
+   "fulltext": true,
+   "fulltext_max": 50
+  },
+  {
+   "name": "midodrine-rifaximin-interaction-polypharmacy",
+   "pubmed": "((\"midodrine\"[tiab] AND \"rifaximin\"[tiab]) OR ((\"alpha-1 agonist\"[tiab] OR \"alpha-adrenergic agonist\"[tiab] OR \"midodrine\"[tiab]) AND (\"cirrhosis\"[tiab] OR \"liver failure\"[tiab]) AND (\"Drug Interactions\"[MeSH] OR \"Polypharmacy\"[MeSH] OR \"Pharmacokinetics\"[MeSH] OR \"adverse effects\"[tiab])))",
+   "max_pubmed": 800,
+   "fulltext": true,
+   "fulltext_max": 20
+  },
+  {
+   "name": "hepatic-drug-metabolism-nash",
+   "pubmed": "(\"hepatic impairment\"[tiab] OR \"Child-Pugh\"[tiab] OR \"MELD score\"[tiab]) AND (\"drug metabolism\"[tiab] OR \"Metabolic Clearance Rate\"[MeSH] OR \"CYP450\"[tiab] OR \"cytochrome P450\"[tiab] OR \"bioavailability\"[tiab]) AND (\"NASH\"[tiab] OR \"nonalcoholic steatohepatitis\"[tiab] OR \"Liver Cirrhosis\"[MeSH]) AND (\"Pharmacokinetics\"[MeSH] OR \"pharmacokinetics\"[tiab] OR \"dose adjustment\"[tiab])",
+   "opentargets": "MONDO_0007027",
+   "fulltext": true,
+   "fulltext_max": 60
+  },
+  {
+   "name": "gut-liver-axis-microbiome-nash",
+   "pubmed": "(\"gut-liver axis\"[tiab] OR \"intestinal permeability\"[tiab] OR \"leaky gut\"[tiab]) AND (\"NASH\"[tiab] OR \"Non-alcoholic Fatty Liver Disease\"[MeSH]) AND (\"microbiome\"[tiab] OR \"Gastrointestinal Microbiome\"[MeSH] OR \"dysbiosis\"[tiab]) AND (\"rifaximin\"[tiab] OR \"antibiotic\"[tiab] OR \"probiotic\"[tiab] OR \"FMT\"[tiab] OR \"fecal microbiota transplantation\"[tiab])",
+   "trials_cond": "nonalcoholic steatohepatitis",
+   "trials_intr": "rifaximin OR probiotic OR fecal microbiota",
+   "opentargets": "MONDO_0013209",
+   "fulltext": true,
+   "fulltext_max": 100
+  },
+  {
+   "name": "landmark-rifaximin",
+   "since": 1995,
+   "max_pubmed": 400,
+   "fulltext": true,
+   "fulltext_max": 80,
+   "pubmed": "(\"Rifaximin\"[MeSH] OR rifaximin[tiab]) AND (\"randomized controlled trial\"[pt] OR \"meta-analysis\"[pt] OR \"systematic review\"[pt] OR \"practice guideline\"[pt] OR \"guideline\"[pt] OR \"consensus development conference\"[pt])"
+  },
+  {
+   "name": "landmark-midodrine",
+   "since": 1990,
+   "max_pubmed": 300,
+   "fulltext": true,
+   "fulltext_max": 60,
+   "pubmed": "(\"Midodrine\"[MeSH] OR midodrine[tiab]) AND (\"randomized controlled trial\"[pt] OR \"meta-analysis\"[pt] OR \"systematic review\"[pt] OR \"practice guideline\"[pt] OR \"guideline\"[pt] OR \"consensus development conference\"[pt])"
+  },
+  {
+   "name": "landmark-hepatic-encephalopathy",
+   "since": 1995,
+   "max_pubmed": 500,
+   "fulltext": true,
+   "fulltext_max": 80,
+   "pubmed": "\"Hepatic Encephalopathy\"[MeSH] AND (\"randomized controlled trial\"[pt] OR \"meta-analysis\"[pt] OR \"systematic review\"[pt] OR \"practice guideline\"[pt] OR \"guideline\"[pt] OR \"consensus development conference\"[pt])"
+  },
+  {
+   "name": "landmark-hrs-ascites",
+   "since": 1995,
+   "max_pubmed": 500,
+   "fulltext": true,
+   "fulltext_max": 80,
+   "pubmed": "(\"Hepatorenal Syndrome\"[MeSH] OR (\"Ascites\"[MeSH] AND \"Liver Cirrhosis\"[MeSH])) AND (\"randomized controlled trial\"[pt] OR \"meta-analysis\"[pt] OR \"systematic review\"[pt] OR \"practice guideline\"[pt] OR \"guideline\"[pt] OR \"consensus development conference\"[pt])"
+  },
+  {
+   "name": "landmark-nash-nafld",
+   "since": 2000,
+   "max_pubmed": 500,
+   "fulltext": true,
+   "fulltext_max": 60,
+   "pubmed": "\"Non-alcoholic Fatty Liver Disease\"[MeSH] AND (\"randomized controlled trial\"[pt] OR \"meta-analysis\"[pt] OR \"systematic review\"[pt] OR \"practice guideline\"[pt] OR \"guideline\"[pt] OR \"consensus development conference\"[pt])"
+  },
+  {
+   "name": "landmark-orthostatic-hypotension",
+   "since": 1990,
+   "max_pubmed": 300,
+   "fulltext": true,
+   "fulltext_max": 50,
+   "pubmed": "\"Hypotension, Orthostatic\"[MeSH] AND (\"randomized controlled trial\"[pt] OR \"meta-analysis\"[pt] OR \"systematic review\"[pt] OR \"practice guideline\"[pt] OR \"guideline\"[pt] OR \"consensus development conference\"[pt])"
+  },
+  {
+   "name": "landmark-radical-cystectomy",
+   "since": 2000,
+   "max_pubmed": 400,
+   "fulltext": true,
+   "fulltext_max": 50,
+   "pubmed": "(\"Cystectomy\"[MeSH] OR \"radical cystectomy\"[tiab]) AND (\"randomized controlled trial\"[pt] OR \"meta-analysis\"[pt] OR \"systematic review\"[pt] OR \"practice guideline\"[pt] OR \"guideline\"[pt] OR \"consensus development conference\"[pt])"
+  }
+ ],
+ "fda_labels": [
+  "rifaximin",
+  "midodrine",
+  "lactulose",
+  "terlipressin",
+  "octreotide",
+  "albumin human",
+  "spironolactone",
+  "furosemide",
+  "propranolol",
+  "carvedilol",
+  "droxidopa",
+  "fludrocortisone",
+  "tamsulosin",
+  "semaglutide",
+  "resmetirom",
+  "pioglitazone"
+ ],
+ "openalex": [
+  {
+   "name": "diss-rifaximin-hepatic-encephalopathy",
+   "search": "rifaximin",
+   "types": [
+    "dissertation"
+   ],
+   "since": 2005,
+   "max": 150,
+   "download_pdf": true,
+   "pdf_max": 40
+  },
+  {
+   "name": "diss-hepatic-encephalopathy",
+   "search": "hepatic encephalopathy",
+   "types": [
+    "dissertation"
+   ],
+   "since": 2000,
+   "max": 200,
+   "download_pdf": true,
+   "pdf_max": 40
+  },
+  {
+   "name": "diss-midodrine-cirrhosis-hrs",
+   "search": "midodrine",
+   "types": [
+    "dissertation"
+   ],
+   "since": 2000,
+   "max": 150,
+   "download_pdf": true,
+   "pdf_max": 40
+  },
+  {
+   "name": "diss-hepatorenal-syndrome",
+   "search": "hepatorenal syndrome",
+   "types": [
+    "dissertation"
+   ],
+   "since": 2000,
+   "max": 150,
+   "download_pdf": true,
+   "pdf_max": 30
+  },
+  {
+   "name": "diss-nash-cirrhosis",
+   "search": "steatohepatitis cirrhosis",
+   "types": [
+    "dissertation"
+   ],
+   "since": 2005,
+   "max": 200,
+   "download_pdf": true,
+   "pdf_max": 40
+  },
+  {
+   "name": "diss-gut-liver-microbiome",
+   "search": "gut microbiota cirrhosis",
+   "types": [
+    "dissertation"
+   ],
+   "since": 2010,
+   "max": 200,
+   "download_pdf": true,
+   "pdf_max": 40
+  },
+  {
+   "name": "diss-hepatic-impairment-pharmacokinetics",
+   "search": "hepatic impairment pharmacokinetics",
+   "types": [
+    "dissertation"
+   ],
+   "since": 2000,
+   "max": 150,
+   "download_pdf": true,
+   "pdf_max": 30
+  },
+  {
+   "name": "diss-radical-cystectomy",
+   "search": "radical cystectomy",
+   "types": [
+    "dissertation"
+   ],
+   "since": 2005,
+   "max": 150,
+   "download_pdf": true,
+   "pdf_max": 30
+  },
+  {
+   "name": "diss-orthostatic-hypotension-autonomic",
+   "search": "orthostatic hypotension",
+   "types": [
+    "dissertation"
+   ],
+   "since": 2000,
+   "max": 150,
+   "download_pdf": true,
+   "pdf_max": 30
+  },
+  {
+   "name": "topcited-rifaximin-midodrine-cirrhosis",
+   "search": "rifaximin OR midodrine cirrhosis",
+   "types": [
+    "article",
+    "review"
+   ],
+   "since": 2000,
+   "max": 300,
+   "download_pdf": false,
+   "sort": "cited"
+  }
+ ],
+ "oai_pmh": [
+  {
+   "_howto": "run.bat oai-check verifies each endpoint and lists its medical/thesis sets + sizes (data\\oai_check.json). Paste setSpec values into 'sets' and set enabled=true. sets=[] scans the whole repository (capped by max_scan, filtered by 'types' regex on dc:type and 'keywords' on title+abstract). download_pdf pulls full-text PDFs (pdf_max per repo)."
+  },
+  {
+   "name": "oai-harvard-dash",
+   "endpoint": "https://dash.harvard.edu/server/oai/request",
+   "sets": [
+    "col_1_11407446",
+    "col_1_13398961",
+    "col_1_4927603"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "HMS / SPH / FAS theses (verified 2026-09-06)"
+  },
+  {
+   "name": "oai-escholarship-uc",
+   "endpoint": "https://escholarship.org/oai",
+   "sets": [],
+   "enabled": true,
+   "types": "etd|thesis|dissertation",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2012,
+   "max_scan": 60000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "whole UC repository, thesis-type + keyword filtered"
+  },
+  {
+   "name": "oai-cambridge-apollo",
+   "endpoint": "https://api.repository.cam.ac.uk/server/oai/request",
+   "sets": [
+    "com_1810_34581",
+    "com_1810_256062"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "School of Clinical Medicine + School of Biological Sciences (theses filtered by type)"
+  },
+  {
+   "name": "oai-yale-elischolar",
+   "endpoint": "https://elischolar.library.yale.edu/do/oai/",
+   "sets": [
+    "publication:ymtdl",
+    "publication:ysmpa_theses",
+    "publication:ysphtdl",
+    "publication:gsas_dissertations",
+    "publication:ysndt"
+   ],
+   "enabled": true,
+   "types": "",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "Yale Medicine Thesis Digital Library (3261 MD theses) + PA / public-health / GSAS / nursing theses"
+  },
+  {
+   "name": "oai-glasgow-theses",
+   "endpoint": "https://theses.gla.ac.uk/cgi/oai2",
+   "sets": [
+    "7375626A656374733D52",
+    "7375626A656374733D51:5150",
+    "7375626A656374733D51:5152",
+    "7375626A656374733D51:5148:5148333031"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "Enlighten Theses: R Medicine, QP Physiology, QR Microbiology, QH301 Biology"
+  },
+  {
+   "name": "oai-ucl-discovery",
+   "endpoint": "https://discovery.ucl.ac.uk/cgi/oai2",
+   "sets": [
+    "DART-Europe"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 30000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "UCL open-access doctoral theses set"
+  },
+  {
+   "name": "oai-edinburgh-era",
+   "endpoint": "https://era.ed.ac.uk/server/oai/request",
+   "sets": [
+    "col_1842_15819",
+    "col_1842_3414"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "Edinburgh Medical School theses (9333) + Biological Sciences theses (4173)"
+  },
+  {
+   "name": "oai-lshtm",
+   "endpoint": "https://researchonline.lshtm.ac.uk/cgi/oai2",
+   "sets": [
+    "74797065733D746865736973"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "LSHTM theses"
+  },
+  {
+   "name": "oai-oxford-ora",
+   "endpoint": "https://ora.ox.ac.uk/oai2",
+   "sets": [
+    "type_of_work:thesis"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 30000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "ORA theses (ListRecords errored during check - harvester will report)"
+  },
+  {
+   "name": "oai-pitt-dscholarship",
+   "endpoint": "https://d-scholarship.pitt.edu/cgi/oai2",
+   "sets": [],
+   "enabled": false,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "403 - blocks non-browser clients"
+  },
+  {
+   "name": "oai-jhu-jscholarship",
+   "endpoint": "https://jscholarship.library.jhu.edu/server/oai/request",
+   "sets": [],
+   "enabled": false,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "403 - blocks non-browser clients"
+  },
+  {
+   "name": "oai-michigan-deepblue",
+   "endpoint": "https://deepblue.lib.umich.edu/dspace-oai/request",
+   "sets": [],
+   "enabled": false,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "403 - blocks non-browser clients"
+  },
+  {
+   "name": "oai-toronto-tspace",
+   "endpoint": "https://utoronto.scholaris.ca/server/oai/request",
+   "sets": [
+    "com_1807_9944"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 45000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "School of Graduate Studies theses (40k, keyword filtered)"
+  },
+  {
+   "name": "oai-duke-dukespace",
+   "endpoint": "https://dukespace.lib.duke.edu/server/oai/request",
+   "sets": [
+    "col_10161_4"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "Duke dissertations"
+  },
+  {
+   "name": "oai-washington-researchworks",
+   "endpoint": "https://digital.lib.washington.edu/server/oai/request",
+   "sets": [
+    "com_1773_4888"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 25000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "UW dissertations and theses (19.7k)"
+  },
+  {
+   "name": "oai-karolinska",
+   "endpoint": "https://openarchive.ki.se/oai/request",
+   "sets": [],
+   "enabled": false,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "empty response 2026-09-06"
+  },
+  {
+   "name": "oai-erasmus-repub",
+   "endpoint": "https://repub.eur.nl/oai",
+   "sets": [],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 40000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "Erasmus MC - whole repository, thesis-type filtered"
+  },
+  {
+   "name": "oai-utrecht",
+   "endpoint": "https://dspace.library.uu.nl/server/oai/request",
+   "sets": [],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 40000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "Utrecht - whole repository, thesis-type filtered"
+  },
+  {
+   "name": "oai-leiden",
+   "endpoint": "https://scholarlypublications.universiteitleiden.nl/oai2",
+   "sets": [
+    "hdl_1887_9744",
+    "hdl_1887_55785"
+   ],
+   "enabled": true,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "Leiden dissertations (LUMC heavy)"
+  },
+  {
+   "name": "oai-sydney",
+   "endpoint": "https://ses.library.usyd.edu.au/oai/request",
+   "sets": [],
+   "enabled": false,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "returns HTML, not OAI-PMH"
+  },
+  {
+   "name": "oai-melbourne-minerva",
+   "endpoint": "https://minerva-access.unimelb.edu.au/server/oai/request",
+   "sets": [],
+   "enabled": false,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "reachable (441 sets) - run oai-check and pick thesis sets"
+  },
+  {
+   "name": "oai-ndltd-union",
+   "endpoint": "https://union.ndltd.org/OAI-PMH/",
+   "sets": [],
+   "enabled": false,
+   "types": "thesis|dissertation|doctoral",
+   "keywords": [
+    "cirrhosis",
+    "liver failure",
+    "hepatic encephalopathy",
+    "hepatorenal",
+    "portal hypertension",
+    "NASH",
+    "steatohepatitis",
+    "rifaximin",
+    "midodrine",
+    "lactulose",
+    "albumin",
+    "cystectomy",
+    "cystoprostatectomy",
+    "autonomic dysfunction",
+    "gut-liver",
+    "gut microbiome",
+    "hepatic metabolism",
+    "cytochrome P450",
+    "drug metabolism",
+    "ascites",
+    "varice"
+   ],
+   "since": 2005,
+   "max_scan": 20000,
+   "download_pdf": true,
+   "pdf_max": 15,
+   "_note": "503 on 2026-09-06"
+  },
+  {
+   "name": "oai-oapen-books",
+   "endpoint": "https://library.oapen.org/oai/request",
+   "sets": [],
+   "enabled": true,
+   "types": "",
+   "keywords": [
+    "pharmacolog",
+    "pathophysiolog",
+    "oncolog",
+    "cancer",
+    "cell biology",
+    "molecular biology",
+    "hepatolog",
+    "liver",
+    "cirrhosis",
+    "gastroenterolog",
+    "physiolog",
+    "immunolog",
+    "toxicolog",
+    "drug metabolism",
+    "microbiome",
+    "urolog",
+    "medical",
+    "medicine",
+    "clinical"
+   ],
+   "since": 2010,
+   "max_scan": 60000,
+   "download_pdf": true,
+   "pdf_max": 80,
+   "_note": "OAPEN = open-access scholarly books (Springer/Elsevier OA, university presses); PDF full text is in dc:identifier | dc:type absent -> no type filter, keywords only"
+  }
+ ],
+ "semantic_scholar": [
+  {
+   "_howto": "free; optional S2_API_KEY env for faster pulls. Boolean syntax: a + (b | c), -exclude, \"phrase\". fields_of_study limits noise.",
+   "name": "s2-nash-cirrhosis-decompensation",
+   "query": "(NASH | steatohepatitis | MASH) + cirrhosis + (decompensat* | \"liver failure\" | outcomes | mortality)",
+   "max": 600,
+   "since": 2015,
+   "download_pdf": true,
+   "pdf_max": 40
+  },
+  {
+   "name": "s2-hepatic-encephalopathy-rifaximin",
+   "query": "\"hepatic encephalopathy\" + (rifaximin | lactulose | \"L-ornithine\" | ammonia)",
+   "max": 600,
+   "since": 2012,
+   "download_pdf": true,
+   "pdf_max": 40
+  },
+  {
+   "name": "s2-midodrine-hrs-cirrhosis",
+   "query": "(midodrine | terlipressin | albumin) + (hepatorenal | cirrhosis | ascites)",
+   "max": 500,
+   "since": 2012,
+   "download_pdf": true,
+   "pdf_max": 30
+  },
+  {
+   "name": "s2-gut-liver-axis-microbiome",
+   "query": "(\"gut-liver axis\" | microbiome | microbiota | FMT | \"fecal microbiota\") + (cirrhosis | \"hepatic encephalopathy\" | NASH)",
+   "max": 500,
+   "since": 2015,
+   "download_pdf": true,
+   "pdf_max": 30
+  },
+  {
+   "name": "s2-cystoprostatectomy-autonomic",
+   "query": "(cystectomy | cystoprostatectomy | \"urinary diversion\") + (autonomic | orthostatic | \"nerve-sparing\" | \"bowel dysfunction\")",
+   "max": 300,
+   "since": 2010,
+   "download_pdf": true,
+   "pdf_max": 20
+  },
+  {
+   "name": "s2-hepatic-drug-metabolism-cirrhosis",
+   "query": "(\"drug metabolism\" | pharmacokinetics | \"cytochrome P450\" | CYP3A4) + (cirrhosis | \"hepatic impairment\" | \"liver failure\")",
+   "max": 400,
+   "since": 2012,
+   "download_pdf": true,
+   "pdf_max": 20
+  }
+ ],
+ "arxiv": [
+  {
+   "_howto": "free; arXiv API syntax on all: fields. Mostly preprints + medical ML/biostatistics; categories '' = any.",
+   "name": "arxiv-cirrhosis-liver",
+   "query": "all:cirrhosis OR all:\"hepatic encephalopathy\" OR all:\"liver failure\" OR all:steatohepatitis OR all:\"gut-liver\"",
+   "max": 300,
+   "since": 2015,
+   "download_pdf": true,
+   "pdf_max": 30
+  },
+  {
+   "name": "arxiv-hepatic-pk-modeling",
+   "query": "(all:hepatic OR all:liver) AND (all:pharmacokinetic OR all:\"drug metabolism\" OR all:PBPK)",
+   "max": 150,
+   "since": 2015,
+   "download_pdf": true,
+   "pdf_max": 15
+  }
+ ],
+ "core": [
+  {
+   "_howto": "needs CORE_API_KEY (free for research: https://core.ac.uk/services/api). doc_type 'thesis' = dissertations with FULL TEXT when CORE has it.",
+   "name": "core-theses-cirrhosis-he",
+   "query": "(title:(cirrhosis OR \"hepatic encephalopathy\" OR steatohepatitis OR hepatorenal OR \"liver failure\") OR abstract:(cirrhosis OR \"hepatic encephalopathy\" OR steatohepatitis OR hepatorenal OR \"liver failure\"))",
+   "max": 400,
+   "since": 2008,
+   "doc_type": "thesis",
+   "fulltext": true,
+   "fulltext_max": 150
+  },
+  {
+   "name": "core-theses-rifaximin-midodrine-gut-liver",
+   "query": "(title:(rifaximin OR midodrine OR \"gut-liver\" OR \"gut microbiome\" OR cystectomy) OR abstract:(rifaximin OR midodrine OR \"gut-liver axis\" OR cystoprostatectomy))",
+   "max": 300,
+   "since": 2008,
+   "doc_type": "thesis",
+   "fulltext": true,
+   "fulltext_max": 120
+  },
+  {
+   "name": "core-papers-nash-cirrhosis-outcomes",
+   "query": "(title:(NASH OR steatohepatitis) AND (title:cirrhosis OR abstract:cirrhosis) AND abstract:(decompensation OR mortality OR outcomes))",
+   "max": 400,
+   "since": 2015,
+   "doc_type": "",
+   "fulltext": true,
+   "fulltext_max": 200
+  }
+ ],
+ "textbooks": {
+  "_howto": "Open textbooks. bookshelf = NCBI Bookshelf open-access packages (StatPearls ~9k clinical chapters, LiverTox, Endotext ...) matched on package title; openstax = CC-BY textbooks matched on title; pdf_urls = any open PDF (LibreTexts 'Full.pdf', Open Textbook Library, publisher OA books). Set enabled:false to skip.",
+  "enabled": true,
+  "bookshelf": {
+   "match": [
+    "statpearls",
+    "livertox",
+    "endotext",
+    "hepat",
+    "liver",
+    "cirrho",
+    "pharmacolog",
+    "toxicolog",
+    "pathophysiolog",
+    "cell biolog",
+    "physiolog",
+    "oncolog",
+    "cancer",
+    "clinical"
+   ],
+   "max_books": 40,
+   "max_mb": 6000
+  },
+  "openstax": {
+   "match": [
+    "anatomy",
+    "physiology",
+    "biology",
+    "microbiology",
+    "pharmacology",
+    "nutrition",
+    "nursing",
+    "pathophysiology",
+    "medical"
+   ],
+   "max_books": 10,
+   "max_mb": 500,
+   "max_pages": 2500
+  },
+  "pdf_urls": [
+   {
+    "title": "Nursing Pharmacology (Open RN, 2e)",
+    "url": "https://wtcs.pressbooks.pub/pharmacology/open/download?type=pdf",
+    "year": 2023,
+    "type": "textbook"
+   },
+   {
+    "title": "Hepatology - A Clinical Textbook, 11th ed. 2024-2025 (Mauss, Berg, Rockstroh, Sarrazin, Wedemeyer)",
+    "url": "https://www.hepatologytextbook.com/download/hepatology2024.pdf",
+    "year": 2024,
+    "type": "textbook",
+    "_note": "free PDF from publisher; copyright retained - private index only"
+   },
+   {
+    "title": "EASL CPG: management of hepatic encephalopathy (J Hepatol 2022)",
+    "url": "https://www.journal-of-hepatology.eu/action/showPdf?pii=S0168-8278%2822%2900346-4",
+    "year": 2022,
+    "type": "guideline"
+   },
+   {
+    "title": "EASL CPG: management of patients with decompensated cirrhosis (J Hepatol 2018)",
+    "url": "https://www.journal-of-hepatology.eu/action/showPdf?pii=S0168-8278%2818%2931966-4",
+    "year": 2018,
+    "type": "guideline"
+   },
+   {
+    "title": "EASL-EASD-EASO CPG: management of MASLD (J Hepatol 2024)",
+    "url": "https://www.journal-of-hepatology.eu/action/showPdf?pii=S0168-8278%2824%2900329-5",
+    "year": 2024,
+    "type": "guideline",
+    "_note": "pii unverified - check logs; if it fails, download manually into data\\pdfs\\"
+   },
+   {
+    "title": "EASL CPG: acute-on-chronic liver failure (J Hepatol 2023)",
+    "url": "https://www.journal-of-hepatology.eu/action/showPdf?pii=S0168-8278%2823%2900234-8",
+    "year": 2023,
+    "type": "guideline",
+    "_note": "pii unverified"
+   },
+   {
+    "title": "(placeholder) AASLD/EASL guidelines that fail above: save the PDFs into data\\pdfs\\ - they are picked up automatically",
+    "url": "",
+    "type": "guideline"
+   }
+  ],
+  "_pdfs_folder": "Any PDF you own (e.g. Katzung & Trevor Pharmacology: Examination & Board Review) goes in data\\pdfs\\ - text PDFs only; scanned books need OCR first (Adobe Scan / Acrobat 'Recognize Text').",
+  "pdf_exclude": [
+   "Verbal Reasoning",
+   "kaplan\\d*\\s*sol",
+   "full length",
+   "KAPLAN MEDICAL TIMELINE",
+   "Diagnostic\\.Radiology",
+   "Algebraic",
+   "Industrial",
+   "Introductory Statistics",
+   "Learning_Medicine_An_Informal"
+  ],
+  "_pdf_exclude_note": "regex (case-insensitive) on the path under data\\pdfs; matching files are skipped and their old chunks pruned from the DB on the next corpus run"
+ }
+}

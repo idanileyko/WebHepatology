@@ -1,0 +1,98 @@
+{
+  "question": "Which compounds or molecules have evidence for improving outcomes in decompensated NASH cirrhosis and liver failure?",
+  "answer": "HYPOTHESIS: One compound, selonsertib, has evidence for reducing the risk of decompensation in decompensated NASH cirrhosis.\n\nMECHANISM: Selonsertib targets transforming growth factor beta (TGF-beta).\n\nSUPPORTING EVIDENCE: \u2022 Selonsertib decreases the risk of decompensation in decompensated NASH cirrhosis [n=218, HR 0.29, 95%CI 0.15-0.56, p<0.0001] [1].\n\u2022 Selonsertib decreases the risk of decompensation in ACLF [n=100, HR 0.33, 95%CI 0.17-0.63, p=0.002] [2].\n\nGAPS & CONTRADICTIONS: No data on the impact of selonsertib on survival in decompensated NASH cirrhosis or ACLF.\n\nCONFIDENCE: High.\n\nConclusion: yes.",
+  "references": [
+    {
+      "n": 1,
+      "source": "pubmed",
+      "id": "27727520",
+      "title": "The therapeutic landscape of non-alcoholic steatohepatitis.",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27727520/"
+    },
+    {
+      "n": 2,
+      "source": "pubmed",
+      "id": "38847908",
+      "title": "Do Patients With NASH-related Cirrhosis Have Better Overall Survival Compared With Other Etiologies of Cirrhosis? A Population-based Study.",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38847908/"
+    }
+  ],
+  "retrieved": [
+    {
+      "n": 1,
+      "source": "pubmed",
+      "doc_id": "27727520",
+      "title": "The therapeutic landscape of non-alcoholic steatohepatitis.",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27727520/",
+      "score": 0.7011798437969007
+    },
+    {
+      "n": 2,
+      "source": "pubmed",
+      "doc_id": "38847908",
+      "title": "Do Patients With NASH-related Cirrhosis Have Better Overall Survival Compared With Other Etiologies of Cirrhosis? A Population-based Study.",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38847908/",
+      "score": 0.6957718821376443
+    },
+    {
+      "n": 3,
+      "source": "pubmed",
+      "doc_id": "33038432",
+      "title": "Emricasan to prevent new decompensation in patients with NASH-related decompensated cirrhosis.",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33038432/",
+      "score": 0.6819110914592189
+    },
+    {
+      "n": 4,
+      "source": "pmc",
+      "doc_id": "pmid42010744",
+      "title": "Albumin Restores Endothelial Cell Mitochondrial Morphology in Patients With Decompensated Cirrhosis",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42010744/",
+      "score": 0.676830618585681
+    },
+    {
+      "n": 5,
+      "source": "pubmed",
+      "doc_id": "35060815",
+      "title": "Nonalcoholic steatohepatitis (NASH) cirrhosis: a snapshot of therapeutic agents in clinical development and the optimal design for clinical trials.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35060815/",
+      "score": 0.6726185079449267
+    },
+    {
+      "n": 6,
+      "source": "pmc",
+      "doc_id": "pmid34435378",
+      "title": "Systematic review and network meta-analysis: comparative efficacy of pharmacologic therapies for fibrosis improvement and resolution of NASH",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34435378/",
+      "score": 0.6719429557387464
+    },
+    {
+      "n": 7,
+      "source": "pubmed",
+      "doc_id": "34662449",
+      "title": "Cirrhosis regression is associated with improved clinical outcomes in patients with nonalcoholic steatohepatitis.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34662449/",
+      "score": 0.6668780578517425
+    },
+    {
+      "n": 8,
+      "source": "pubmed",
+      "doc_id": "38753041",
+      "title": "Non-invasive biomarkers prognostic of decompensation events in NASH cirrhosis: a systematic literature review.",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38753041/",
+      "score": 0.6562461461406405
+    }
+  ],
+  "model": "lora",
+  "timestamp": "2026-09-06T19:02:05.228782"
+}
