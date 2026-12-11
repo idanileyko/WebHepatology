@@ -1,8 +1,26 @@
 # WebHepatology
 
-Fine-tuned Llama 3.1 8B + RAG for biomedical treatment-hypothesis queries, with benchmark and consult evaluations.
+**Evidence-grounded biomedical AI: retrieval, QLoRA fine-tuning, and measured dialogue behavior.**
+
+WebHepatology combines Llama 3.1 8B with biomedical retrieval to explore cited treatment hypotheses and multi-turn research consults. The project connects corpus engineering, synthetic training data, adapter iteration, and separate evaluations of knowledge and dialogue behavior.
 
 > **Disclaimer:** This is a research project. It is **not medical advice** and is **not intended for clinical use**. Do not use this system to make treatment decisions. Always consult a qualified healthcare professional.
+
+[![WebHepatology pipeline: biomedical sources, Qdrant and nomic embeddings, Llama 3.1 8B with QLoRA, and a cited research answer.](docs/assets/hep_pipeline.webp)](docs/SLIDE_GALLERY.md#1-from-evidence-to-a-cited-answer)
+
+[Read the portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) · [View the two-slide gallery](docs/SLIDE_GALLERY.md) · [Inspect evaluation outputs](runs/)
+
+### Results at a glance
+
+| Evaluation | Base → v6 adapter | What it measures |
+|---|---|---|
+| Held-out consult probe accuracy | 80.9% → 100% | Ask-versus-answer behavior against reference labels; 68 cases |
+| Held-out consult plan quality | 1.63 → 2.99 / 5 | Kimi-judged agreement with reference plans and supplied evidence; 68 cases |
+| Closed-book MedQA accuracy | 58.6% → 54.7% | Binary correct/incorrect scoring of four-option answers; 1,273 questions |
+
+The consult evaluation uses stored evidence blocks. The MCQ scores are closed-book and are not RAG results. The adapter improved measured dialogue behavior while losing some MCQ accuracy; neither evaluation establishes clinical readiness. See [full results and methodology](#evaluation-results).
+
+**Project scale (owner-reported):** 20,000+ indexed chunks and six QLoRA adapter iterations. Public result files document comparisons for the base model and v4–v6; see the [case study's evidence notes](docs/PORTFOLIO_CASE_STUDY.md#evidence-and-reproducibility).
 
 ## What It Does
 
@@ -140,6 +158,8 @@ run.bat consult-eval              # consult eval on held-out cases, Kimi as judg
 
 ### Multiple-Choice Benchmarks (closed-book, v6 adapter vs base Llama 3.1 8B)
 
+Sources: [base results](runs/medqa_eval_base.json), [v6 results](runs/medqa_eval_v6-live.json), and [evaluator](eval_medqa.py). The evaluator selects the highest-scoring answer letter from four options, then scores each question as correct or incorrect. These are binary correctness scores, not two-option questions or LLM-judged ratings. The saved outputs below contain no `liver_rag` result.
+
 | Benchmark | v6 Adapter | Base Model | n |
 |---|---|---|---|
 | MedQA (USMLE-style) | 54.7% | 58.6% | 1,273 |
@@ -147,7 +167,7 @@ run.bat consult-eval              # consult eval on held-out cases, Kimi as judg
 | MedMCQA | 52.6% | 53.4% | 500 |
 | Liver subset | 59.2% | 59.9% | 282 |
 
-USMLE Step 1 passing threshold: ~60%. Neither the adapter nor the base model reaches a passing level on MedQA.
+The original evaluator includes an approximate 60% USMLE passing anchor. Neither model reaches that reference on MedQA; this benchmark percentage is not an official USMLE pass/fail determination.
 
 MMLU Clinical breakdown (v6 / base):
 - Clinical Knowledge: 66.0% / 68.7%
@@ -158,14 +178,18 @@ MMLU Clinical breakdown (v6 / base):
 
 ### Consult Evaluation (68 held-out cases, Kimi as judge)
 
+Sources: [base](runs/consult_eval_base.json), [v4](runs/consult_eval_lora-adapter-v4-acc71.json), [v5](runs/consult_eval_v5.json), [v6](runs/consult_eval_v6.json), and [evaluator](eval_consult.py). These held-out synthetic dialogues use stored evidence blocks, not a live retrieval benchmark. Kimi judges plan and clarifying-question quality on a **0–5** scale. Probe accuracy and citation counts are deterministic checks. The quality scores are not clinician ratings.
+
 | Metric | v6 Adapter | v5 Adapter | v4 Adapter | Base Model |
 |---|---|---|---|---|
 | Probe accuracy | 100% | 94.1% | 19.1% | 80.9% |
-| Plan quality (1–5) | 2.99 | 2.88 | 1.57 | 1.63 |
+| Plan quality (0–5, Kimi-judged) | 2.99 | 2.88 | 1.57 | 1.63 |
 | ≥3 citations | 75.0% | 77.9% | 42.6% | 64.7% |
-| Clarifying Q quality (1–5) | 3.60 | 3.56 | n/a | 1.78 |
+| Clarifying Q quality (0–5, Kimi-judged) | 3.60 | 3.56 | n/a | 1.78 |
 
-**Probe accuracy** = correctly deciding when to ask clarifying questions vs. answer directly. The v6 adapter asks appropriate clarifying questions in 100% of cases; the base model in 80.9%.
+**Probe accuracy** = matching the reference decision to ask clarifying questions vs. answer directly. The v6 adapter matches this decision in 100% of the held-out cases; the base model in 80.9%.
+
+The probe check detects the `CLARIFYING QUESTIONS` heading and compares it with the reference case type; 100% means matching ask-versus-answer labels, not perfect clinical questions. Clarifying-question quality averages cover 55 judged questions for base and v6, 54 for v5, and none for v4. Plan-quality averages cover all 68 cases. Three citations means three distinct numeric citation markers, not verified citation support.
 
 ### Interpretation
 
